@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f35">
+  <meta name="description" content="依 TripleWinWin 服務方案快速估算美國個人與公司報稅費用。">
+  <title>快速報稅費用估算｜TripleWinWin</title>
+  <style>
+    :root{--navy:#102f35;--ink:#19383b;--muted:#627477;--line:#dbe4e1;--paper:#f4f7f5;--white:#fff;--lime:#d9ee9c;--mint:#e9f1ec;--focus:#759d37;--shadow:0 18px 48px #14383b12}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+    .topbar{background:var(--navy);color:#fff}.topbar-inner{max-width:1100px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:800;letter-spacing:-.4px}.brand span{color:var(--lime)}.top-note{font-size:13px;color:#c2d3d0}
+    main{max-width:1100px;margin:0 auto;padding:48px 24px 72px}.intro{max-width:730px;margin-bottom:28px}.eyebrow{color:#6d813d;font-size:13px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 10px}h1{font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-1px;margin:0 0 14px;color:var(--navy)}.intro p{color:var(--muted);margin:0}.usd{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:7px 12px;margin-top:18px;background:#fff;color:var(--ink);font-size:14px}.usd:before{content:"";width:8px;height:8px;border-radius:50%;background:#89a64e}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(275px,.85fr);gap:22px;align-items:start}.panel,.estimate{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.panel{padding:28px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2{font-size:20px;line-height:1.35;margin:0;color:var(--navy)}.section-head span{font-size:13px;color:var(--muted)}
+    .field-label{display:block;font-size:15px;font-weight:700;margin:0 0 9px}.select-wrap{position:relative}.select-wrap:after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:2px solid #566c6d;border-bottom:2px solid #566c6d;transform:translateY(-70%) rotate(45deg);pointer-events:none}select{appearance:none;width:100%;min-height:52px;padding:12px 44px 12px 14px;border:1px solid #b9c9c5;border-radius:9px;background:#fff;color:var(--ink)}select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #bdd987;outline-offset:2px}
+    .choice-note{margin:10px 0 25px;font-size:14px;color:var(--muted);background:var(--mint);padding:12px 14px;border-radius:9px}
+    .addons-title{font-size:17px;color:var(--navy);margin:0 0 4px}.addons-help{font-size:14px;color:var(--muted);margin:0 0 12px}.addon-list{border-top:1px solid var(--line)}.addon{display:grid;grid-template-columns:minmax(0,1fr) 95px;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.addon-main{display:flex;gap:11px;align-items:flex-start}.addon input[type=checkbox]{appearance:none;flex:0 0 21px;width:21px;height:21px;border:1.5px solid #91a7a2;border-radius:5px;margin:3px 0 0;background:#fff;display:grid;place-content:center}.addon input[type=checkbox]:checked{background:var(--navy);border-color:var(--navy)}.addon input[type=checkbox]:checked:after{content:"✓";color:#fff;font-size:14px;font-weight:800;line-height:1}.addon-name{font-weight:650;color:var(--ink)}.addon-desc{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}.qty{width:95px;min-height:44px;padding:8px 10px;border:1px solid #b9c9c5;border-radius:8px;background:#fff;color:var(--ink);text-align:center}.addon:has(input[type=checkbox]:not(:checked)) .qty{visibility:hidden}
+    .credit{display:flex;gap:11px;align-items:flex-start;background:#f8faf5;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:19px}.credit input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--navy)}.credit strong{display:block}.credit small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
+    .estimate{position:sticky;top:18px;padding:26px;background:var(--navy);color:#fff;border-color:var(--navy)}.estimate .eyebrow{color:#d3e897;margin-bottom:7px}.estimate h2{font-size:20px;margin:0;color:#fff}.total-label{font-size:14px;color:#c5d3d1;margin:25px 0 2px}.total{font-size:42px;line-height:1.2;font-weight:780;letter-spacing:-1.1px}.total span{font-size:17px;font-weight:500;letter-spacing:0;color:#d4dfdc}.range-note{font-size:13px;color:#c6d6d1;margin:6px 0 20px}.breakdown{border-top:1px solid #3e5a5d;padding-top:12px}.line{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:6px 0;color:#e3ece8}.line span:last-child{white-space:nowrap}.line.discount{color:#d9ee9c}.line.total-line{font-weight:750;border-top:1px solid #3e5a5d;margin-top:8px;padding-top:12px}.empty{color:#c5d3d1;font-size:14px;padding:12px 0}.estimate-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.btn{border:1px solid #d9ee9c;background:var(--lime);color:var(--navy);padding:11px 12px;border-radius:8px;font-weight:750;font-size:14px}.btn.secondary{border-color:#557174;background:transparent;color:#fff}.fineprint{font-size:12px;line-height:1.55;color:#c5d3d1;margin:18px 0 0}.below{margin-top:24px;background:#e9f0ec;border-radius:13px;padding:18px 20px;color:var(--muted);font-size:14px}.below strong{color:var(--navy)}.below p{margin:0 0 7px}.below p:last-child{margin-bottom:0}.footer{max-width:1100px;padding:0 24px 28px;margin:auto;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:800px){main{padding-top:35px}.layout{grid-template-columns:1fr}.estimate{position:static;grid-row:1}.panel{grid-row:2}.total{font-size:38px}}
+    @media(max-width:520px){.topbar-inner{padding:15px 18px}.top-note{font-size:11px;text-align:right}.brand{font-size:18px}main{padding:30px 16px 48px}.panel,.estimate{padding:21px;border-radius:14px}.section-head{align-items:flex-start;flex-direction:column;gap:2px}.addon{grid-template-columns:minmax(0,1fr) 68px;gap:8px}.qty{width:68px;padding:6px}.addon-desc{font-size:12px}.estimate-actions{grid-template-columns:1fr}.footer{padding:0 16px 24px;flex-direction:column;gap:4px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><div class="brand">Triple<span>winwin</span></div><div class="top-note">美國及台美跨境稅務服務</div></div></header>
+  <main>
+    <section class="intro"><p class="eyebrow">Quick Fee Estimate</p><h1>快速報稅費用估算</h1><p>選擇主要服務，再勾選適用的申報項目，快速查看依官網起價計算的初步估算。</p><div class="usd">金額以美元計價</div></section>
+    <div class="layout">
+      <section class="panel" aria-labelledby="service-title">
+        <div class="section-head"><h2 id="service-title">1. 選擇主要服務</h2><span>請依本次委託內容選擇</span></div>
+        <label class="field-label" for="service">主要服務類型</label>
+        <div class="select-wrap"><select id="service">
+          <option value="personal">美國個人報稅（1040）｜US$500 起</option>
+          <option value="nr">非居民報稅（1040-NR）｜US$600 起</option>
+          <option value="streamlined">Streamlined 補報｜US$4,000 起</option>
+          <option value="business">公司報稅（S-Corp／C-Corp／Partnership 擇一）｜US$1,500 起</option>
+          <option value="itin">ITIN 申請（CAA 代辦）｜US$350 起</option>
+          <option value="planning">稅務規劃｜US$1,500 起</option>
+          <option value="annual">全年專業方案｜US$2,500 起</option>
+        </select></div>
+        <p class="choice-note" id="service-note">個人報稅起價含聯邦稅表與 1 個州的州稅；適用的海外資訊申報與其他收入表格請於下方選取。</p>
+
+        <h3 class="addons-title">2. 加入其他申報項目</h3><p class="addons-help">勾選符合的項目並填入份數。未選取的項目不會加入估算。</p>
+        <div class="addon-list" id="addons">
+          <div class="addon" data-code="schc"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">自營／副業收入（Schedule C）</span><span class="addon-desc">每張 US$300</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="Schedule C 張數"></div>
+          <div class="addon" data-code="sche"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">出租房收入（Schedule E）</span><span class="addon-desc">第一棟 US$300；第二棟起每棟 US$150</span></span></label><input class="qty" type="number" min="1" max="50" value="1" aria-label="出租房棟數"></div>
+          <div class="addon" data-code="pfic"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">PFIC／Form 8621</span><span class="addon-desc">每支 US$400 起</span></span></label><input class="qty" type="number" min="1" max="100" value="1" aria-label="PFIC 數量"></div>
+          <div class="addon" data-code="3520"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">海外贈與／海外信託（Form 3520）</span><span class="addon-desc">每份 US$350 起</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="Form 3520 份數"></div>
+          <div class="addon" data-code="5471"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">海外公司申報（5471／8858／8865）</span><span class="addon-desc">US$2,000 起；依公司與表格範圍報價</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="海外公司申報數量"></div>
+          <div class="addon" data-code="5472"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">Form 5472</span><span class="addon-desc">每份 US$1,500 起</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="Form 5472 份數"></div>
+          <div class="addon" data-code="state"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">額外州稅申報</span><span class="addon-desc">個人或公司：每增加一州 US$300</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="額外州數"></div>
+          <div class="addon" data-code="709"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">贈與稅（Form 709／709-NA）</span><span class="addon-desc">US$450 起</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="贈與稅申報份數"></div>
+          <div class="addon" data-code="706"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">遺產稅（Form 706／706-NA）</span><span class="addon-desc">US$1,000 起</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="遺產稅申報份數"></div>
+          <div class="addon" data-code="8804"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">外國合夥人扣繳（Form 8804／8805）</span><span class="addon-desc">每份 US$100</span></span></label><input class="qty" type="number" min="1" max="100" value="1" aria-label="Form 8804 或 8805 份數"></div>
+          <div class="addon" data-code="itin"><label class="addon-main"><input type="checkbox"><span><span class="addon-name">額外 ITIN 申請</span><span class="addon-desc">每件 US$350 起</span></span></label><input class="qty" type="number" min="1" max="20" value="1" aria-label="ITIN 申請件數"></div>
+        </div>
+        <label class="credit"><input type="checkbox" id="credit"><span><strong>折抵已支付的 US$500 諮詢費</strong><small>僅適用於符合官網條件並委託相關後續服務的諮詢；US$300 諮詢不適用。</small></span></label>
+      </section>
+
+      <aside class="estimate" aria-live="polite" aria-labelledby="estimate-title">
+        <p class="eyebrow">Estimated Starting Fee</p><h2 id="estimate-title">初步費用估算</h2>
+        <p class="total-label">估算起價合計</p><div class="total" id="total">US$500</div><p class="range-note">依目前選取項目的官網起價計算</p>
+        <div class="breakdown" id="breakdown"></div>
+        <div class="estimate-actions"><button class="btn" id="copy">複製估算摘要</button><button class="btn secondary" id="reset">重新選擇</button></div>
+        <p class="fineprint">這是依官網所列起價計算的初步估算，不是正式報價。實際費用會依文件數量、收入類型、州別、海外資產、案件複雜度及時程調整，並於審閱資料後確認。</p>
+      </aside>
+    </div>
+    <section class="below"><p><strong>報價前提醒</strong></p><p>個人報稅起價含聯邦稅表與 1 個州州稅。公司報稅與個人報稅分開計費；記帳、IRS 通知回覆、查稅代理、法律意見、投資建議、薪資處理及未列明申報不包含在此估算中。</p><p>所有費用均以美元計；正式委託需簽署委任書並支付預付訂金。</p></section>
+  </main>
+  <footer class="footer"><span>TripleWinWin Tax Advisory</span><span>服務範圍與價格以正式審閱及委任內容為準</span></footer>
+  <script>
+    const basePrices={personal:500,nr:600,streamlined:4000,business:1500,itin:350,planning:1500,annual:2500};
+    const baseNames={personal:"美國個人報稅（1040）",nr:"非居民報稅（1040-NR）",streamlined:"Streamlined 補報",business:"公司報稅",itin:"ITIN 申請（CAA 代辦）",planning:"稅務規劃",annual:"全年專業方案"};
+    const service=document.querySelector("#service"),note=document.querySelector("#service-note"),total=document.querySelector("#total"),breakdown=document.querySelector("#breakdown"),credit=document.querySelector("#credit");
+    const notes={
+      personal:"個人報稅起價含聯邦稅表與 1 個州的州稅；適用的海外資訊申報與其他收入表格請於下方選取。",
+      nr:"Non-Resident 報稅起價 US$600。實際表格、州別與收入來源需依資料確認。",
+      streamlined:"Streamlined 起價 US$4,000。資格、申報年度及所需表格需先審閱；此估算不代表案件已符合資格。",
+      business:"公司報稅起價 US$1,500，S-Corp、C-Corp 或 Partnership 擇一申報；個人報稅另計。",
+      itin:"ITIN 申請 CAA 代辦起價 US$350。若同時委託報稅，可另外選擇相關申報服務。",
+      planning:"稅務規劃起價 US$1,500；實際範圍依規劃事項與資料量確認。",
+      annual:"全年專業方案起價 US$2,500，包含基本個人報稅及兩次稅務規劃；加購與複雜申報另行確認。"
+    };
+    const usd=n=>"US$"+Math.round(n).toLocaleString("en-US");
+    function calculate(){
+      const key=service.value;note.textContent=notes[key];let rows=[{label:baseNames[key]+" 起價",amount:basePrices[key]}];
+      document.querySelectorAll(".addon").forEach(row=>{const check=row.querySelector('input[type="checkbox"]');if(!check.checked)return;const qty=Math.max(1,Math.min(Number(row.querySelector(".qty").value)||1,100));const code=row.dataset.code;let amount=0,label="";
+        if(code==="schc"){amount=300*qty;label=`Schedule C × ${qty}`}
+        if(code==="sche"){amount=qty===1?300:300+150*(qty-1);label=`Schedule E（${qty} 棟）`}
+        if(code==="pfic"){amount=400*qty;label=`PFIC／Form 8621 × ${qty}`}
+        if(code==="3520"){amount=350*qty;label=`Form 3520 × ${qty}（起價）`}
+        if(code==="5471"){amount=2000*qty;label=`海外公司申報 × ${qty}（起價）`}
+        if(code==="5472"){amount=1500*qty;label=`Form 5472 × ${qty}（起價）`}
+        if(code==="state"){amount=300*qty;label=`額外州稅 × ${qty} 州`}
+        if(code==="709"){amount=450*qty;label=`Form 709／709-NA × ${qty}（起價）`}
+        if(code==="706"){amount=1000*qty;label=`Form 706／706-NA × ${qty}（起價）`}
+        if(code==="8804"){amount=100*qty;label=`Form 8804／8805 × ${qty}`}
+        if(code==="itin"){amount=350*qty;label=`ITIN 申請 × ${qty}（起價）`}
+        if(amount)rows.push({label,amount});
+      });
+      const gross=rows.reduce((s,r)=>s+r.amount,0),discount=credit.checked?Math.min(500,gross):0,net=gross-discount;
+      total.textContent=usd(net);breakdown.innerHTML=rows.map(r=>`<div class="line"><span>${r.label}</span><span>${usd(r.amount)}</span></div>`).join("")+(discount?`<div class="line discount"><span>諮詢費折抵</span><span>−${usd(discount)}</span></div>`:"")+`<div class="line total-line"><span>估算起價合計</span><span>${usd(net)}</span></div>`;
+    }
+    document.querySelectorAll(".addon input,.addon .qty").forEach(el=>el.addEventListener("input",calculate));service.addEventListener("change",calculate);credit.addEventListener("change",calculate);
+    document.querySelector("#reset").addEventListener("click",()=>{service.value="personal";credit.checked=false;document.querySelectorAll(".addon input[type=checkbox]").forEach(x=>x.checked=false);document.querySelectorAll(".addon .qty").forEach(x=>x.value=1);calculate();window.scrollTo({top:0,behavior:"smooth"})});
+    document.querySelector("#copy").addEventListener("click",async()=>{const lines=["TripleWinWin 快速報稅費用估算",...Array.from(breakdown.querySelectorAll(".line")).map(x=>x.innerText.replace("\n","：")),"此為官網起價初步估算，正式報價需審閱資料後確認。"].join("\n");const btn=document.querySelector("#copy");try{await navigator.clipboard.writeText(lines);btn.textContent="已複製"}catch{window.prompt("請複製以下估算摘要",lines)}setTimeout(()=>btn.textContent="複製估算摘要",1800)});
+    calculate();
+  </script>
+</body>
+</html>
